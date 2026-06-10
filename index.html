@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora AgroSustentável - Agrinho 2026</title>
+    <style>
+        /* CSS: Estilização com cores da natureza e do agro */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f4;
+            color: #2c3e50;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            background-color: #ffffff;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 8px solid #2e7d32; /* Verde Agro */
+        }
+
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p.sub-titulo {
+            text-align: center;
+            color: #795548; /* Marrom terra */
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #c8e6c9;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            display: none;
+        }
+
+        .dica {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #fffde7;
+            border-left: 3px solid #fbc02d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora AgroSustentável</h1>
+    <p class="sub-titulo">Projeto Agrinho 2026</p>
+
+    <div class="campo">
+        <label for="area">Tamanho da área plantada (em hectares):</label>
+        <input type="number" id="area" placeholder="Ex: 50" min="0">
+    </div>
+
+    <div class="campo">
+        <label for="energia">Sua propriedade utiliza Energia Solar?</label>
+        <select id="energia">
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+        </select>
+    </div>
+
+    <button onclick="calcularSustentabilidade()">Calcular Impacto</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+    // JavaScript: Lógica de cálculo e dicas personalizadas
+    function calcularSustentabilidade() {
+        // Pega os valores digitados pelo usuário
+        const area = parseFloat(document.getElementById('area').value);
+        const usaEnergiaSolar = document.getElementById('energia').value;
+        const painelResultado = document.getElementById('resultado');
+
+        // Validação simples para ver se o usuário preencheu o campo da área
+        if (isNaN(area) || area <= 0) {
+            alert("Por favor, insira um tamanho de área válido.");
+            return;
+        }
+
+        // Simulação de cálculo de impacto baseada na área
+        let estimativaCo2 = (area * 0.5).toFixed(1);
+       
+        let htmlResultado = `<h3>Análise da sua Propriedade:</h3>`;
+        htmlResultado += `<p>Sua área de ${area} hectares gera uma estimativa de absorção/impacto de <strong>${estimativaCo2} toneladas de CO₂</strong> por ano dependendo do manejo.</p>`;
+
+        // Adiciona dicas com base nas respostas
+        if (usaEnergiaSolar === 'nao') {
+            htmlResultado += `
+                <div class="dica">
+                    <strong>💡 Dica de Ouro:</strong> Você marcou que não usa energia solar.
+                    Instalar painéis solares na sua fazenda pode reduzir a pegada de carbono da produção em até <strong>15%</strong> e diminuir muito o custo da conta de luz!
+                </div>
+            `;
+        } else {
+            htmlResultado += `
+                <div class="dica" style="border-left-color: #2e7d32; background-color: #e8f5e9;">
+                    <strong>🌱 Parabéns!</strong> O uso de energia solar coloca sua propriedade na vanguarda da sustentabilidade do Agro Forte!
+                </div>
+            `;
+        }
+
+        // Mostra a caixinha de resultado na tela
+        painelResultado.innerHTML = htmlResultado;
+        painelResultado.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
